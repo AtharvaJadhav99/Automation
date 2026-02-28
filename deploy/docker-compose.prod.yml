@@ -1,0 +1,58 @@
+services:
+  bridge-ops-app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: bridge_ops_app_prod
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg2://postgres:postgres@bridge-ops-postgres:5432/bridge_ops}
+      DATA_SOURCE: ${DATA_SOURCE:-local}
+      INTEGRATION_STACK: ${INTEGRATION_STACK:-free}
+      LOCAL_DATA_DIRS: ${LOCAL_DATA_DIRS:-data/nyc_open_data}
+      LOCAL_MAX_FILES: ${LOCAL_MAX_FILES:-0}
+      SLA_DAYS: ${SLA_DAYS:-7}
+      DATA_LIMIT: ${DATA_LIMIT:-5000}
+      DQ_STRICT: ${DQ_STRICT:-true}
+      DQ_MAX_NULL_RATIO: ${DQ_MAX_NULL_RATIO:-0.20}
+      REQUIRE_LIVE_CONNECTORS: ${REQUIRE_LIVE_CONNECTORS:-true}
+      OUTPUT_DIR: ${OUTPUT_DIR:-outputs}
+      NODERED_EVENT_ENDPOINT: ${NODERED_EVENT_ENDPOINT:-http://bridge-ops-nodered:1880/bridge-ops/events}
+    volumes:
+      - ../data:/app/data
+      - ../outputs:/app/outputs
+    depends_on:
+      bridge-ops-postgres:
+        condition: service_healthy
+      bridge-ops-nodered:
+        condition: service_started
+
+  bridge-ops-postgres:
+    image: postgres:16
+    container_name: bridge_ops_postgres_prod
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: bridge_ops
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - bridge_ops_pgdata_prod:/var/lib/postgresql/data
+
+  bridge-ops-nodered:
+    image: nodered/node-red:latest
+    container_name: bridge_ops_nodered_prod
+    ports:
+      - "1880:1880"
+    volumes:
+      - ../nodered/flows.json:/data/flows.json:ro
+      - ../outputs/nodered:/data/bridge_ops_events
+
+volumes:
+  bridge_ops_pgdata_prod:

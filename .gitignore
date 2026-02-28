@@ -1,0 +1,45 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local env/secrets
+.env
+
+# Runtime/state
+.runtime/
+logs/*
+!logs/.gitkeep
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated outputs (keep folder structure only)
+outputs/*
+!outputs/.gitkeep
+!outputs/dashboard/
+!outputs/reports/
+!outputs/monitoring/
+!outputs/nodered/
+outputs/dashboard/*
+!outputs/dashboard/.gitkeep
+outputs/reports/*
+!outputs/reports/.gitkeep
+outputs/monitoring/*
+!outputs/monitoring/.gitkeep
+outputs/nodered/*
+!outputs/nodered/.gitkeep
+
+# Downloaded raw datasets (repro via script)
+data/nyc_open_data/*.csv
+
+# Legacy/unused downloaded stacks
+free_stack_downloads/
+
+# OS/editor noise
+.DS_Store
+.vscode/

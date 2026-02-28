@@ -1,0 +1,271 @@
+[
+  {
+    "id": "a1d9236f6c014dbe",
+    "type": "tab",
+    "label": "Bridge Ops Events",
+    "disabled": false,
+    "info": "Receives automation events and writes JSONL logs by event category."
+  },
+  {
+    "id": "d4f6b716eb765dc0",
+    "type": "http in",
+    "z": "a1d9236f6c014dbe",
+    "name": "Bridge Ops Event Webhook",
+    "url": "/bridge-ops/events",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 200,
+    "y": 120,
+    "wires": [
+      [
+        "c7efea3ae15be2ce"
+      ]
+    ]
+  },
+  {
+    "id": "c7efea3ae15be2ce",
+    "type": "function",
+    "z": "a1d9236f6c014dbe",
+    "name": "Normalize Body",
+    "func": "if (msg.req && msg.req.body && typeof msg.req.body === \"object\") {\n  msg.payload = msg.req.body;\n} else if (typeof msg.payload === \"string\") {\n  try {\n    msg.payload = JSON.parse(msg.payload);\n  } catch (e) {\n    msg.payload = { raw: msg.payload };\n  }\n}\nreturn msg;",
+    "outputs": 1,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 120,
+    "wires": [
+      [
+        "13f71f4af1cf0cd4"
+      ]
+    ]
+  },
+  {
+    "id": "13f71f4af1cf0cd4",
+    "type": "switch",
+    "z": "a1d9236f6c014dbe",
+    "name": "Route by Event Type",
+    "property": "payload.event_type",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "invoice_exception_created",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "sla_escalation_created",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "complaint_triage_created",
+        "vt": "str"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 4,
+    "x": 650,
+    "y": 120,
+    "wires": [
+      [
+        "d9ed4863dc82af58"
+      ],
+      [
+        "76332e45993252be"
+      ],
+      [
+        "ebf972f2d5dadb46"
+      ],
+      [
+        "530012ea0cf5ae32"
+      ]
+    ]
+  },
+  {
+    "id": "d9ed4863dc82af58",
+    "type": "change",
+    "z": "a1d9236f6c014dbe",
+    "name": "Bucket invoice",
+    "rules": [
+      {
+        "t": "set",
+        "p": "event_bucket",
+        "pt": "msg",
+        "to": "invoice_exceptions",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 900,
+    "y": 60,
+    "wires": [
+      [
+        "ce87f49ff3eec4f5"
+      ]
+    ]
+  },
+  {
+    "id": "76332e45993252be",
+    "type": "change",
+    "z": "a1d9236f6c014dbe",
+    "name": "Bucket sla",
+    "rules": [
+      {
+        "t": "set",
+        "p": "event_bucket",
+        "pt": "msg",
+        "to": "sla_escalations",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 890,
+    "y": 100,
+    "wires": [
+      [
+        "ce87f49ff3eec4f5"
+      ]
+    ]
+  },
+  {
+    "id": "ebf972f2d5dadb46",
+    "type": "change",
+    "z": "a1d9236f6c014dbe",
+    "name": "Bucket complaints",
+    "rules": [
+      {
+        "t": "set",
+        "p": "event_bucket",
+        "pt": "msg",
+        "to": "complaint_triage",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 920,
+    "y": 140,
+    "wires": [
+      [
+        "ce87f49ff3eec4f5"
+      ]
+    ]
+  },
+  {
+    "id": "530012ea0cf5ae32",
+    "type": "change",
+    "z": "a1d9236f6c014dbe",
+    "name": "Bucket other",
+    "rules": [
+      {
+        "t": "set",
+        "p": "event_bucket",
+        "pt": "msg",
+        "to": "other_events",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 900,
+    "y": 180,
+    "wires": [
+      [
+        "ce87f49ff3eec4f5"
+      ]
+    ]
+  },
+  {
+    "id": "ce87f49ff3eec4f5",
+    "type": "function",
+    "z": "a1d9236f6c014dbe",
+    "name": "Format JSONL Event",
+    "func": "const now = new Date().toISOString();\nlet body = msg.payload || {};\nif (typeof body === \"string\") {\n  try {\n    body = JSON.parse(body);\n  } catch (e) {\n    body = { raw: body };\n  }\n}\nconst eventType = body.event_type || \"unknown\";\nconst payload = body.payload || body;\nmsg.filename = `/data/bridge_ops_events/${msg.event_bucket || \"other_events\"}.jsonl`;\nmsg.payload = JSON.stringify({\n  received_at: now,\n  event_type: eventType,\n  event_bucket: msg.event_bucket || \"other_events\",\n  payload: payload\n});\nreturn msg;",
+    "outputs": 1,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1160,
+    "y": 120,
+    "wires": [
+      [
+        "3cf96d0493f99e6f"
+      ]
+    ]
+  },
+  {
+    "id": "3cf96d0493f99e6f",
+    "type": "file",
+    "z": "a1d9236f6c014dbe",
+    "name": "Append Event Log",
+    "filename": "filename",
+    "filenameType": "msg",
+    "appendNewline": true,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "none",
+    "x": 1400,
+    "y": 120,
+    "wires": [
+      [
+        "4140f6e5b8241f71"
+      ]
+    ]
+  },
+  {
+    "id": "4140f6e5b8241f71",
+    "type": "function",
+    "z": "a1d9236f6c014dbe",
+    "name": "Acknowledge",
+    "func": "msg.payload = {status: \"ok\", written_to: msg.filename};\nreturn msg;",
+    "outputs": 1,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1590,
+    "y": 120,
+    "wires": [
+      [
+        "ba766ef91f151f03"
+      ]
+    ]
+  },
+  {
+    "id": "ba766ef91f151f03",
+    "type": "http response",
+    "z": "a1d9236f6c014dbe",
+    "name": "200 OK",
+    "statusCode": "",
+    "headers": {},
+    "x": 1770,
+    "y": 120,
+    "wires": []
+  }
+]

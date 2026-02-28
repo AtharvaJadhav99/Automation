@@ -1,0 +1,64 @@
+services:
+  suitecrm-db:
+    image: mariadb:11
+    container_name: bridge_ops_suitecrm_db
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: suitecrm
+      MARIADB_USER: suitecrm
+      MARIADB_PASSWORD: suitecrm
+    volumes:
+      - suitecrm_db_data:/var/lib/mysql
+
+  suitecrm:
+    image: bitnamilegacy/suitecrm:latest
+    container_name: bridge_ops_suitecrm
+    depends_on:
+      suitecrm-db:
+        condition: service_started
+    environment:
+      SUITECRM_DATABASE_HOST: "suitecrm-db"
+      SUITECRM_DATABASE_PORT_NUMBER: "3306"
+      SUITECRM_DATABASE_NAME: "suitecrm"
+      SUITECRM_DATABASE_USER: "suitecrm"
+      SUITECRM_DATABASE_PASSWORD: "suitecrm"
+      SUITECRM_USERNAME: "admin"
+      SUITECRM_PASSWORD: "Admin123!"
+    ports:
+      - "8081:8080"
+    volumes:
+      - suitecrm_data:/bitnami
+
+  redmine-db:
+    image: postgres:16
+    container_name: bridge_ops_redmine_db
+    environment:
+      POSTGRES_DB: redmine
+      POSTGRES_USER: redmine
+      POSTGRES_PASSWORD: redmine
+    volumes:
+      - redmine_db_data:/var/lib/postgresql/data
+
+  redmine:
+    image: redmine:6
+    container_name: bridge_ops_redmine
+    depends_on:
+      redmine-db:
+        condition: service_started
+    environment:
+      REDMINE_DB_POSTGRES: "redmine-db"
+      REDMINE_DB_DATABASE: "redmine"
+      REDMINE_DB_USERNAME: "redmine"
+      REDMINE_DB_PASSWORD: "redmine"
+      REDMINE_SECRET_KEY_BASE: "bridge_ops_redmine_secret_change_me"
+      SECRET_KEY_BASE: "bridge_ops_redmine_secret_change_me"
+    ports:
+      - "8082:3000"
+    volumes:
+      - redmine_files:/usr/src/redmine/files
+
+volumes:
+  suitecrm_db_data:
+  suitecrm_data:
+  redmine_db_data:
+  redmine_files:
