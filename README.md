@@ -79,9 +79,3 @@ One-command run:
 ./run_live_strict_redmine.sh 5000
 ```
 
-## Local URLs
-
-- Redmine: configured in `.env`
-- SuiteCRM: configured in `.env`
-- Node-RED: configured in `.env`
-- Dashboard: `outputs/dashboard/index.html`
