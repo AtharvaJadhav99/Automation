@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 from sqlalchemy.engine import Engine
 
-from bridge_ops_automation_demo.db import table_ref
+from property_automation_demo.db import table_ref
 
 
 def _read_table(engine: Engine, schema: str, table: str) -> pd.DataFrame:
@@ -97,7 +97,7 @@ def generate_dashboard_assets(engine: Engine, output_dir: Path) -> dict[str, int
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bridge Ops Automation Dashboard</title>
+  <title>Property Ops Automation Dashboard</title>
   <style>
     :root {{
       --bg: #f8f6f4;
@@ -222,7 +222,7 @@ def generate_dashboard_assets(engine: Engine, output_dir: Path) -> dict[str, int
 <body>
   <div class="wrap">
     <div class="hero">
-      <h1>Bridge Ops Automation Dashboard</h1>
+      <h1>Property Ops Automation Dashboard</h1>
       <p>Production-style finance and operations control panel. Generated: {dashboard_payload["generated_at"]}</p>
     </div>
 

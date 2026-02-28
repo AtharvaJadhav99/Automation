@@ -7,33 +7,33 @@ from pathlib import Path
 
 import requests
 
-from bridge_ops_automation_demo.automations import run_automations
-from bridge_ops_automation_demo.config import settings
-from bridge_ops_automation_demo.connectors.free_stack import (
+from property_automation_demo.automations import run_automations
+from property_automation_demo.config import settings
+from property_automation_demo.connectors.free_stack import (
     NodeRedEventClient,
     RedmineClient,
     SuiteCRMClient,
 )
-from bridge_ops_automation_demo.connectors.hubspot import HubSpotClient
-from bridge_ops_automation_demo.connectors.monday import MondayClient
-from bridge_ops_automation_demo.data_quality import run_data_quality_checks
-from bridge_ops_automation_demo.dashboard import generate_dashboard_assets
-from bridge_ops_automation_demo.db import ensure_schema, get_engine
-from bridge_ops_automation_demo.ingest import run_ingestion
-from bridge_ops_automation_demo.local_ingest import run_local_ingestion
-from bridge_ops_automation_demo.monitoring import generate_pipeline_health_report
-from bridge_ops_automation_demo.report_pack import generate_recurring_reports
-from bridge_ops_automation_demo.runtime_state import (
+from property_automation_demo.connectors.hubspot import HubSpotClient
+from property_automation_demo.connectors.monday import MondayClient
+from property_automation_demo.data_quality import run_data_quality_checks
+from property_automation_demo.dashboard import generate_dashboard_assets
+from property_automation_demo.db import ensure_schema, get_engine
+from property_automation_demo.ingest import run_ingestion
+from property_automation_demo.local_ingest import run_local_ingestion
+from property_automation_demo.monitoring import generate_pipeline_health_report
+from property_automation_demo.report_pack import generate_recurring_reports
+from property_automation_demo.runtime_state import (
     ensure_runtime_tables,
     finish_pipeline_run,
     set_pipeline_state,
     start_pipeline_run,
 )
-from bridge_ops_automation_demo.transform import run_transformations
+from property_automation_demo.transform import run_transformations
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Bridge Tower style business automation pipeline")
+    parser = argparse.ArgumentParser(description="Property Operations style business automation pipeline")
     parser.add_argument("--limit", type=int, default=settings.data_limit, help="Rows per dataset to ingest")
     parser.add_argument(
         "--stack",

@@ -8,7 +8,7 @@ from typing import Any
 import pandas as pd
 from sqlalchemy.engine import Engine
 
-from bridge_ops_automation_demo.db import table_ref
+from property_automation_demo.db import table_ref
 
 
 RAW_TABLES = [

@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 from sqlalchemy.engine import Engine
 
-from bridge_ops_automation_demo.db import table_ref
+from property_automation_demo.db import table_ref
 
 
 def _read_table(engine: Engine, schema: str, table: str) -> pd.DataFrame:

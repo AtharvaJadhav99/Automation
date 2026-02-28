@@ -48,7 +48,7 @@ upsert_env() {
 }
 
 echo "Ensuring SuiteCRM OAuth keys exist..."
-docker exec bridge_ops_suitecrm sh -lc '
+docker exec property_ops_suitecrm sh -lc '
 set -e
 OAUTH_DIR=""
 for d in \
@@ -79,7 +79,7 @@ chmod 644 public.key
 echo "Creating SuiteCRM OAuth client..."
 echo "Waiting for SuiteCRM setup to finish..."
 for attempt in $(seq 1 "$SUITECRM_SETUP_WAIT_ATTEMPTS"); do
-  if ! docker exec bridge_ops_suitecrm sh -lc 'ps -ef | grep -q "[s]etup.sh"'; then
+  if ! docker exec property_ops_suitecrm sh -lc 'ps -ef | grep -q "[s]etup.sh"'; then
     break
   fi
 
@@ -94,7 +94,7 @@ done
 echo "Waiting for SuiteCRM DB readiness..."
 DB_READY=false
 for attempt in $(seq 1 30); do
-  if docker exec bridge_ops_suitecrm_db mariadb -N -B -uroot -prootpass -e "SELECT 1;" >/dev/null 2>&1; then
+  if docker exec property_ops_suitecrm_db mariadb -N -B -uroot -prootpass -e "SELECT 1;" >/dev/null 2>&1; then
     DB_READY=true
     break
   fi
@@ -109,8 +109,8 @@ fi
 SUITECRM_CLIENT_ID=""
 for attempt in $(seq 1 "$SUITECRM_OAUTH_CLIENT_ATTEMPTS"); do
   SUITECRM_CLIENT_ID="$({
-    docker exec bridge_ops_suitecrm_db mariadb -N -B -uroot -prootpass -e \
-    "USE suitecrm; SET SESSION lock_wait_timeout=5; SET @cid=UUID(); INSERT INTO oauth2clients (id,name,date_entered,date_modified,modified_user_id,created_by,deleted,secret,is_confidential,allowed_grant_type,assigned_user_id) VALUES (@cid,'bridge_ops_local_client',NOW(),NOW(),'1','1',0,SHA2('$SUITECRM_CLIENT_SECRET',256),1,'password','1'); SELECT @cid;" \
+    docker exec property_ops_suitecrm_db mariadb -N -B -uroot -prootpass -e \
+    "USE suitecrm; SET SESSION lock_wait_timeout=5; SET @cid=UUID(); INSERT INTO oauth2clients (id,name,date_entered,date_modified,modified_user_id,created_by,deleted,secret,is_confidential,allowed_grant_type,assigned_user_id) VALUES (@cid,'property_ops_local_client',NOW(),NOW(),'1','1',0,SHA2('$SUITECRM_CLIENT_SECRET',256),1,'password','1'); SELECT @cid;" \
     2>/dev/null | tail -n 1
   } || true)"
   if [[ -n "$SUITECRM_CLIENT_ID" ]]; then
@@ -134,7 +134,7 @@ upsert_env "SUITECRM_USERNAME" "$SUITECRM_ADMIN_USER"
 upsert_env "SUITECRM_PASSWORD" "$SUITECRM_ADMIN_PASSWORD"
 upsert_env "SUITECRM_TOKEN_URL" "http://localhost:8081/legacy/Api/access_token"
 
-upsert_env "NODERED_EVENT_ENDPOINT" "http://localhost:1880/bridge-ops/events"
+upsert_env "NODERED_EVENT_ENDPOINT" "http://localhost:1880/property-ops/events"
 upsert_env "REQUIRE_LIVE_CONNECTORS" "true"
 
 echo
@@ -143,4 +143,4 @@ echo "SuiteCRM client id created and saved to .env"
 echo
 echo "Next run:"
 echo "  source .venv/bin/activate"
-echo "  PYTHONPATH=src python -m bridge_ops_automation_demo.run_pipeline --source local --stack free --local-max-files 5000 --dq-strict true --require-live-connectors true"
+echo "  PYTHONPATH=src python -m property_automation_demo.run_pipeline --source local --stack free --local-max-files 5000 --dq-strict true --require-live-connectors true"

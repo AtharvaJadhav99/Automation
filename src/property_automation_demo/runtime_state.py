@@ -8,7 +8,7 @@ import pandas as pd
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
-from bridge_ops_automation_demo.db import table_name, table_ref
+from property_automation_demo.db import table_name, table_ref
 
 
 def _now_iso() -> str:

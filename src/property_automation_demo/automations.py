@@ -9,8 +9,8 @@ import pandas as pd
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
-from bridge_ops_automation_demo.db import table_name, table_ref
-from bridge_ops_automation_demo.runtime_state import load_outbox_registry, save_outbox_registry
+from property_automation_demo.db import table_name, table_ref
+from property_automation_demo.runtime_state import load_outbox_registry, save_outbox_registry
 
 
 RULESET_VERSION = "v1"

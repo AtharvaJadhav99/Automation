@@ -9,9 +9,9 @@ from pathlib import Path
 import pandas as pd
 from sqlalchemy.engine import Engine
 
-from bridge_ops_automation_demo.db import table_name
-from bridge_ops_automation_demo.ingest import standardize_columns
-from bridge_ops_automation_demo.runtime_state import (
+from property_automation_demo.db import table_name
+from property_automation_demo.ingest import standardize_columns
+from property_automation_demo.runtime_state import (
     load_local_documents,
     load_processed_files,
     save_local_documents,

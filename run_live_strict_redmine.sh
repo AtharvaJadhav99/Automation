@@ -21,7 +21,7 @@ DOCKER_API_VERSION=1.52 docker compose up -d nodered
 ./deploy/bootstrap_redmine_local_env.sh >/dev/null
 
 set +e
-python -m bridge_ops_automation_demo.run_pipeline \
+python -m property_automation_demo.run_pipeline \
   --source local \
   --stack free \
   --local-max-files "${1:-100}" \

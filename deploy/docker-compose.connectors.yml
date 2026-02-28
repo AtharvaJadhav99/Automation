@@ -1,7 +1,7 @@
 services:
   suitecrm-db:
     image: mariadb:11
-    container_name: bridge_ops_suitecrm_db
+    container_name: property_ops_suitecrm_db
     environment:
       MARIADB_ROOT_PASSWORD: rootpass
       MARIADB_DATABASE: suitecrm
@@ -12,7 +12,7 @@ services:
 
   suitecrm:
     image: bitnamilegacy/suitecrm:latest
-    container_name: bridge_ops_suitecrm
+    container_name: property_ops_suitecrm
     depends_on:
       suitecrm-db:
         condition: service_started
@@ -31,7 +31,7 @@ services:
 
   redmine-db:
     image: postgres:16
-    container_name: bridge_ops_redmine_db
+    container_name: property_ops_redmine_db
     environment:
       POSTGRES_DB: redmine
       POSTGRES_USER: redmine
@@ -41,7 +41,7 @@ services:
 
   redmine:
     image: redmine:6
-    container_name: bridge_ops_redmine
+    container_name: property_ops_redmine
     depends_on:
       redmine-db:
         condition: service_started
@@ -50,8 +50,8 @@ services:
       REDMINE_DB_DATABASE: "redmine"
       REDMINE_DB_USERNAME: "redmine"
       REDMINE_DB_PASSWORD: "redmine"
-      REDMINE_SECRET_KEY_BASE: "bridge_ops_redmine_secret_change_me"
-      SECRET_KEY_BASE: "bridge_ops_redmine_secret_change_me"
+      REDMINE_SECRET_KEY_BASE: "property_ops_redmine_secret_change_me"
+      SECRET_KEY_BASE: "property_ops_redmine_secret_change_me"
     ports:
       - "8082:3000"
     volumes:

@@ -7,8 +7,8 @@ import pandas as pd
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
-from bridge_ops_automation_demo.db import is_postgres, table_name, table_ref
-from bridge_ops_automation_demo.datasets import DATASETS, DatasetSpec, fetch_dataset
+from property_automation_demo.db import is_postgres, table_name, table_ref
+from property_automation_demo.datasets import DATASETS, DatasetSpec, fetch_dataset
 
 
 def _to_snake(name: str) -> str:

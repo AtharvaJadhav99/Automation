@@ -2,7 +2,7 @@
   {
     "id": "a1d9236f6c014dbe",
     "type": "tab",
-    "label": "Bridge Ops Events",
+    "label": "Property Ops Events",
     "disabled": false,
     "info": "Receives automation events and writes JSONL logs by event category."
   },
@@ -10,8 +10,8 @@
     "id": "d4f6b716eb765dc0",
     "type": "http in",
     "z": "a1d9236f6c014dbe",
-    "name": "Bridge Ops Event Webhook",
-    "url": "/bridge-ops/events",
+    "name": "Property Ops Event Webhook",
+    "url": "/property-ops/events",
     "method": "post",
     "upload": false,
     "swaggerDoc": "",
@@ -203,7 +203,7 @@
     "type": "function",
     "z": "a1d9236f6c014dbe",
     "name": "Format JSONL Event",
-    "func": "const now = new Date().toISOString();\nlet body = msg.payload || {};\nif (typeof body === \"string\") {\n  try {\n    body = JSON.parse(body);\n  } catch (e) {\n    body = { raw: body };\n  }\n}\nconst eventType = body.event_type || \"unknown\";\nconst payload = body.payload || body;\nmsg.filename = `/data/bridge_ops_events/${msg.event_bucket || \"other_events\"}.jsonl`;\nmsg.payload = JSON.stringify({\n  received_at: now,\n  event_type: eventType,\n  event_bucket: msg.event_bucket || \"other_events\",\n  payload: payload\n});\nreturn msg;",
+    "func": "const now = new Date().toISOString();\nlet body = msg.payload || {};\nif (typeof body === \"string\") {\n  try {\n    body = JSON.parse(body);\n  } catch (e) {\n    body = { raw: body };\n  }\n}\nconst eventType = body.event_type || \"unknown\";\nconst payload = body.payload || body;\nmsg.filename = `/data/property_ops_events/${msg.event_bucket || \"other_events\"}.jsonl`;\nmsg.payload = JSON.stringify({\n  received_at: now,\n  event_type: eventType,\n  event_bucket: msg.event_bucket || \"other_events\",\n  payload: payload\n});\nreturn msg;",
     "outputs": 1,
     "timeout": "",
     "noerr": 0,

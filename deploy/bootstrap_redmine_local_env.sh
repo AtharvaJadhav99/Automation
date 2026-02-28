@@ -16,8 +16,8 @@ if ! command -v docker >/dev/null 2>&1; then
 fi
 
 REDMINE_ADMIN_USER="${REDMINE_ADMIN_USER:-admin}"
-REDMINE_PROJECT_IDENTIFIER="${REDMINE_PROJECT_IDENTIFIER:-bridge-ops}"
-REDMINE_PROJECT_NAME="${REDMINE_PROJECT_NAME:-Bridge Ops}"
+REDMINE_PROJECT_IDENTIFIER="${REDMINE_PROJECT_IDENTIFIER:-property-ops}"
+REDMINE_PROJECT_NAME="${REDMINE_PROJECT_NAME:-Property Ops}"
 REDMINE_BOOTSTRAP_ATTEMPTS="${REDMINE_BOOTSTRAP_ATTEMPTS:-30}"
 REDMINE_BOOTSTRAP_SLEEP_SECONDS="${REDMINE_BOOTSTRAP_SLEEP_SECONDS:-5}"
 
@@ -50,7 +50,7 @@ echo "Bootstrapping Redmine API key/project..."
 echo "Checking Redmine default issue metadata..."
 NEEDS_DEFAULT_DATA="$(
   DOCKER_API_VERSION=1.52 docker compose -f "$ROOT_DIR/deploy/docker-compose.connectors.yml" exec -T redmine sh -lc \
-  "cd /usr/src/redmine && SECRET_KEY_BASE=bridge_ops_redmine_secret_change_me REDMINE_SECRET_KEY_BASE=bridge_ops_redmine_secret_change_me bundle exec rails runner \
+  "cd /usr/src/redmine && SECRET_KEY_BASE=property_ops_redmine_secret_change_me REDMINE_SECRET_KEY_BASE=property_ops_redmine_secret_change_me bundle exec rails runner \
   'puts((Tracker.count == 0 || IssueStatus.count == 0 || IssuePriority.count == 0) ? \"yes\" : \"no\")'" \
   | tail -n 1
 )"
@@ -58,7 +58,7 @@ NEEDS_DEFAULT_DATA="$(
 if [[ "$NEEDS_DEFAULT_DATA" == "yes" ]]; then
   echo "Loading Redmine default data (trackers/statuses/priorities)..."
   DOCKER_API_VERSION=1.52 docker compose -f "$ROOT_DIR/deploy/docker-compose.connectors.yml" exec -T redmine sh -lc \
-    "cd /usr/src/redmine && SECRET_KEY_BASE=bridge_ops_redmine_secret_change_me REDMINE_SECRET_KEY_BASE=bridge_ops_redmine_secret_change_me REDMINE_LANG=en bundle exec rake redmine:load_default_data RAILS_ENV=production"
+    "cd /usr/src/redmine && SECRET_KEY_BASE=property_ops_redmine_secret_change_me REDMINE_SECRET_KEY_BASE=property_ops_redmine_secret_change_me REDMINE_LANG=en bundle exec rake redmine:load_default_data RAILS_ENV=production"
 fi
 
 BOOTSTRAP_OUTPUT=""
@@ -66,13 +66,13 @@ for attempt in $(seq 1 "$REDMINE_BOOTSTRAP_ATTEMPTS"); do
   set +e
   BOOTSTRAP_OUTPUT="$(
     DOCKER_API_VERSION=1.52 docker compose -f "$ROOT_DIR/deploy/docker-compose.connectors.yml" exec -T redmine sh -lc \
-    "cd /usr/src/redmine && SECRET_KEY_BASE=bridge_ops_redmine_secret_change_me REDMINE_SECRET_KEY_BASE=bridge_ops_redmine_secret_change_me bundle exec rails runner \
+    "cd /usr/src/redmine && SECRET_KEY_BASE=property_ops_redmine_secret_change_me REDMINE_SECRET_KEY_BASE=property_ops_redmine_secret_change_me bundle exec rails runner \
     'Setting.rest_api_enabled = 1;
     u = User.find_by(login: \"$REDMINE_ADMIN_USER\");
     raise(\"Redmine admin user not found\") unless u;
     p = Project.find_or_initialize_by(identifier: \"$REDMINE_PROJECT_IDENTIFIER\");
     p.name = \"$REDMINE_PROJECT_NAME\";
-    p.description = \"Bridge Ops automation work queue\";
+    p.description = \"Property Ops automation work queue\";
     p.is_public = true;
     p.enabled_module_names = %w[issue_tracking time_tracking];
     p.tracker_ids = Tracker.pluck(:id);

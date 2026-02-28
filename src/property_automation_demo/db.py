@@ -3,7 +3,7 @@ from __future__ import annotations
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 
-from bridge_ops_automation_demo.config import settings
+from property_automation_demo.config import settings
 
 
 def get_engine() -> Engine:

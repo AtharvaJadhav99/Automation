@@ -1,5 +1,5 @@
 [project]
-name = "bridge-ops-automation-demo"
+name = "property-ops-automation-demo"
 version = "0.1.0"
 description = "Business automation demo using NYC open datasets, SQL modeling, and CRM workflow sync"
 readme = "README.md"

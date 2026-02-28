@@ -13,7 +13,7 @@ pip install -r requirements.txt >/dev/null
 
 export PYTHONPATH=src
 
-python -m bridge_ops_automation_demo.run_pipeline \
+python -m property_automation_demo.run_pipeline \
   --source local \
   --stack free \
   --local-max-files "${1:-100}" \

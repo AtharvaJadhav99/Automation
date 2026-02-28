@@ -1,4 +1,4 @@
-# Bridge Ops Automation (Real Data)
+# Property Ops Automation (Real Data)
 
 Production-style automation project for property operations using real NYC housing datasets.
 
@@ -39,7 +39,7 @@ Source: https://data.cityofnewyork.us
 ## Run locally
 
 ```bash
-cd bridge_ops_automation_demo
+cd <repo-folder>
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -68,7 +68,7 @@ Bootstrap live connector credentials:
 Run strict live pipeline:
 
 ```bash
-PYTHONPATH=src python -m bridge_ops_automation_demo.run_pipeline \
+PYTHONPATH=src python -m property_automation_demo.run_pipeline \
   --source local --stack free --local-max-files 5000 \
   --dq-strict true --require-live-connectors true --crm-action-limit 1
 ```

@@ -1,28 +1,28 @@
 services:
   postgres:
     image: postgres:16
-    container_name: bridge_ops_postgres
+    container_name: property_ops_postgres
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: bridge_ops
+      POSTGRES_DB: property_ops
     ports:
       - "${PG_PORT:-5433}:5432"
     volumes:
-      - bridge_ops_pgdata:/var/lib/postgresql/data
+      - property_ops_pgdata:/var/lib/postgresql/data
 
   nodered:
     image: nodered/node-red:latest
-    container_name: bridge_ops_nodered
+    container_name: property_ops_nodered
     ports:
       - "1880:1880"
     volumes:
       - ./nodered/flows.json:/data/flows.json:ro
-      - ./outputs/nodered:/data/bridge_ops_events
+      - ./outputs/nodered:/data/property_ops_events
 
   metabase:
     image: metabase/metabase:latest
-    container_name: bridge_ops_metabase
+    container_name: property_ops_metabase
     ports:
       - "3000:3000"
     environment:
@@ -31,4 +31,4 @@ services:
       - ./outputs/metabase:/metabase-data
 
 volumes:
-  bridge_ops_pgdata:
+  property_ops_pgdata:
