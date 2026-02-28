@@ -12,7 +12,7 @@ load_dotenv()
 @dataclass(frozen=True)
 class Settings:
     database_url: str = os.getenv(
-        "DATABASE_URL", "postgresql+psycopg2://postgres:postgres@localhost:5432/property_ops"
+        "DATABASE_URL", "sqlite:///property_ops_demo.db"
     )
     socrata_app_token: str = os.getenv("SOCRATA_APP_TOKEN", "")
     data_limit: int = int(os.getenv("DATA_LIMIT", "5000"))

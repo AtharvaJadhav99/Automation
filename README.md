@@ -81,7 +81,7 @@ One-command run:
 
 ## Local URLs
 
-- Redmine: http://localhost:8082
-- SuiteCRM: http://localhost:8081
-- Node-RED: http://localhost:1880
-- Dashboard: outputs/dashboard/index.html
+- Redmine: configured in `.env`
+- SuiteCRM: configured in `.env`
+- Node-RED: configured in `.env`
+- Dashboard: `outputs/dashboard/index.html`

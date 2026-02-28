@@ -41,6 +41,6 @@ fi
 echo
 echo "Live strict (Redmine) run complete."
 echo "Dashboard: outputs/dashboard/index.html"
-echo "Redmine: http://localhost:8082"
-echo "SuiteCRM: http://localhost:8081"
-echo "Node-RED: http://localhost:1880"
+echo "Redmine: configured in .env"
+echo "SuiteCRM: configured in .env"
+echo "Node-RED: configured in .env"
