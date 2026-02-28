@@ -18,21 +18,8 @@ logs/*
 *.sqlite
 *.sqlite3
 
-# Generated outputs (keep folder structure only)
-outputs/*
-!outputs/.gitkeep
-!outputs/dashboard/
-!outputs/reports/
-!outputs/monitoring/
-!outputs/nodered/
-outputs/dashboard/*
-!outputs/dashboard/.gitkeep
-outputs/reports/*
-!outputs/reports/.gitkeep
-outputs/monitoring/*
-!outputs/monitoring/.gitkeep
-outputs/nodered/*
-!outputs/nodered/.gitkeep
+# Generated outputs
+outputs/
 
 # Downloaded raw datasets (repro via script)
 data/nyc_open_data/*.csv
