@@ -4,17 +4,17 @@ Production-style automation project for property operations using real NYC housi
 
 ## What this project does
 
-- Ingests real public housing operations data (NYC Open Data CSV/API).
+- Ingests real public housing operations data (NYC Open Data).
 - Builds curated analytics models for work orders, invoices, complaints, and SLA tracking.
 - Runs automation rules for:
   - invoice exceptions (Finance)
   - SLA breaches (Property/Construction)
   - complaint triage (cross-functional)
-- Sends live actions to free tools:
+- Sends live actions to tools:
   - Redmine (work queue)
   - SuiteCRM (CRM cases)
   - Node-RED (event routing)
-- Generates a lightweight dashboard for business KPIs.
+- Generates a dashboard for business KPIs.
 
 ## Stack used
 
